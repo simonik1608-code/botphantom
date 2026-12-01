@@ -17,9 +17,10 @@ const {
 
 // ================= CONFIGURAZIONE =================
 const CONFIG = {
-  TOKEN: 'MTU3NzQxODE4ODk4NTk5NTQwNg.GDakQP.xgM6fTpoMNE_RUHSVK62i8cFlUwlqJ325qozL0',
+  // Imposta DISCORD_TOKEN nelle variabili d'ambiente dell'hosting (NON incollarlo qui)
+  TOKEN: process.env.DISCORD_TOKEN,
   CLIENT_ID: '1577418188985995406',
-  GUILD_ID: '1509992533218951218 ',
+  GUILD_ID: '1509992533218951218',
 
   // ID dei Canali
   WELCOME_CHANNEL_ID: '1509995838234038404',
@@ -31,6 +32,11 @@ const CONFIG = {
   TICKET_CATEGORY_ID: '1510000271617687805',
   STAFF_ROLE_ID: '1509993302957752580'
 };
+
+if (!CONFIG.TOKEN) {
+  console.error('❌ Errore: imposta la variabile d\'ambiente DISCORD_TOKEN prima di avviare il bot.');
+  process.exit(1);
+}
 
 const client = new Client({
   intents: [
